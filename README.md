@@ -1,84 +1,281 @@
-# GatePool
+# 🍔 Swiggy GatePool
 
-One Campus. Multiple Orders. One Smart Drop.
+### One Campus. Multiple Orders. One Smart Drop.
 
-A student concept prototype for Swiggy Food for Thought 2.0. Pilot campus: VSB Engineering College, Karur. It is not affiliated with Swiggy. All restaurants, prices, students and metrics are fictional, and payments are simulated.
+**Swiggy GatePool** is a campus-focused food ordering coordination platform designed to help college students coordinate independent food orders around a shared delivery window and hostel gate.
 
-## Run it
+Instead of placing completely separate orders, students can join a common food pool, select their own meals, pay individually through a simulated payment flow, and coordinate their pickup at a common campus gate.
 
-Needs Node.js 22.13 or later. Check with `node -v`.
+🌐 **Live Demo:** https://swiggy-gatepool.onrender.com/
 
-```bash
-cd gatepool
-npm install
-npm run build
-npm start
+**Demo Video:** 
+
+
+
+
+
+
+---
+
+## 📌 Problem Statement
+
+College students frequently order food individually, which can lead to:
+
+- Separate delivery coordination for students living on the same campus.
+- Delivery fee concerns for small individual orders.
+- Difficulty coordinating food pickups at hostel gates.
+- Multiple independent orders from the same restaurant.
+
+Swiggy GatePool explores a smarter way to coordinate campus food orders while allowing every student to maintain their own food choices and payment.
+
+## 💡 Proposed Solution
+
+Swiggy GatePool introduces a shared campus food-pooling experience.
+
+Students can:
+
+- Discover available food pools.
+- Create a new pool for a restaurant and hostel gate.
+- Join an existing pool.
+- Select food independently using a personal cart.
+- Pay separately through a simulated payment experience.
+- Track the shared order journey.
+- Collect their food using a pickup code.
+
+**Core Concept:** Individual food choices + Separate payments + Coordinated delivery.
+
+---
+
+## ✨ Key Features
+
+### 🎓 Student Experience
+- Campus-focused dashboard.
+- Discover and join available food pools.
+- Create food pools with delivery windows.
+- Hostel gate selection.
+- Participant capacity management.
+
+### 🍕 Food Ordering
+- Restaurant discovery.
+- Restaurant menus.
+- Individual shopping carts.
+- Item quantity management.
+- Separate simulated payments.
+
+### 🚚 Pool Coordination
+- Shared pool participation.
+- Combined view of paid food items.
+- Estimated delivery fee calculation.
+- Pool filling predictions.
+- Order stage tracking.
+- Pickup code verification.
+
+### 📊 Analytics Dashboard
+- Active pool overview.
+- Student and order statistics.
+- Pool participation analytics.
+- Order coordination metrics.
+- Illustrative historical chart data.
+
+### 🤖 Smart Recommendations
+- Budget-based restaurant suggestions.
+- Pool ranking.
+- Closing-soon pool identification.
+- Rule-based pool filling predictions.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React 19, Vite |
+| Styling | Tailwind CSS 4 |
+| Backend | Node.js, Express 5 |
+| Database | SQLite |
+| Database API | Node.js `node:sqlite` |
+| Charts | Recharts |
+| API | REST API |
+| Testing | Node.js Test Runner |
+| Deployment | Render |
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+swiggy-gatepool/
+│
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       └── ...
+│
+├── server/
+│   ├── adapters/
+│   │   └── restaurantProvider.js
+│   ├── app.js
+│   ├── db.js
+│   ├── index.js
+│   └── rules.js
+│
+├── tests/
+│   └── api.test.js
+│
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── .env.example
+└── README.md
 ```
 
-Open http://localhost:3001. Use "Reset demo" before recording, because it creates fresh pool times.
+---
 
-For development with auto reload: `npm run dev`, then open http://localhost:5173.
+## ⚙️ Getting Started
 
-Settings are optional: copy `.env.example` to `.env`.
+### Prerequisites
 
-## Architecture
+- Node.js 22.13 or higher
+- npm
+- Git
 
-| Part | Location |
-|---|---|
-| React pages (Vite, Tailwind, React Router, Recharts) | `client/src` |
-| REST API (Express) | `server/app.js` |
-| SQLite database and seed data (`node:sqlite`) | `server/db.js` |
-| Matching, fee and fill rules | `server/rules.js` |
-| Restaurant data adapter | `server/adapters` |
+### 1. Clone the Repository
 
-The database has two tables: `pools` and `members` (one row per student per pool, with cart, payment and pickup state).
+```bash
+git clone https://github.com/elankathir14/swiggy-gatepool.git
+```
 
-## API
+### 2. Navigate to the Project
 
-Errors return `{ "error": "message" }`.
+```bash
+cd swiggy-gatepool
+```
 
-| Method and path | Body | Purpose |
-|---|---|---|
-| GET /api/meta | | Data source, gates, status names |
-| GET /api/restaurants, /api/restaurants/:id | | Restaurants and menu |
-| GET /api/pools, /api/pools/:id | | Pools; detail includes menu, your cart and combined order |
-| POST /api/pools | restaurantId, gate, windowStart, closesAt, max | Create a pool |
-| POST /api/pools/:id/join | | Join |
-| PUT /api/pools/:id/cart | items: [{id, qty}] | Replace your cart |
-| POST /api/pools/:id/pay | | Simulated payment |
-| POST /api/pools/:id/advance | | Demo control for the next status |
-| POST /api/pools/:id/pickup | code | Complete pickup |
-| GET /api/recommendations | query: gate, time, budget | Rule-based suggestions |
-| GET /api/me, /api/analytics | | Profile and demo metrics |
-| POST /api/demo/reset | | Restore sample data |
+### 3. Install Dependencies
 
-## Rules (no AI model is connected)
+```bash
+npm install
+```
 
-- Delivery share: the smaller of Rs 40 and (Rs 60 / participants, rounded up). Illustrative only. It is fixed when the student pays.
-- Match score: same gate 40, preferred time up to 30, pool fill up to 30.
-- Fill chance: High at 60% full; Medium at 30% full with 30 minutes left; otherwise Low.
+### 4. Start Development Server
 
-## Swiggy MCP
+```bash
+npm run dev
+```
 
-Not connected. No Swiggy MCP tools were available during the build, so no tool names or responses are assumed. To connect: inspect the real tool schemas, then implement `listRestaurants()` and `getMenu()` in `server/adapters/restaurantProvider.js`, and return the same shape as `demoData.js`.
+Open the local frontend URL displayed in the terminal, usually:
 
-## Limits
+```text
+http://localhost:5173
+```
 
-- One demo student, no login. Admin analytics is open to anyone. Run it locally only.
-- The pool assumes one restaurant and one rider trip. Separate payments for one combined trip need Swiggy platform support.
-- Not handled: refunds, cancellations, and unfilled pools after closing.
+### 5. Build for Production
 
-## Testing
+```bash
+npm run build
+```
+
+### 6. Run Tests
 
 ```bash
 npm test
 ```
 
-Browser journey (needs Python and Playwright: `pip install playwright && playwright install chromium`). It resets the data of the server it runs against.
+### 7. Start Production Server
 
 ```bash
 npm start
-python tests/walkthrough.py
 ```
 
-Manual check: open the dashboard, join GP-001, add food, review and confirm payment, close the pool, step through the statuses, enter the pickup code, then open Dashboard and Admin.
+---
+
+## 🔗 API Overview
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/meta` | Application metadata |
+| GET | `/api/restaurants` | List restaurants |
+| GET | `/api/restaurants/:id` | Restaurant and menu details |
+| GET | `/api/pools` | List available pools |
+| GET | `/api/pools/:id` | Pool details |
+| POST | `/api/pools` | Create a pool |
+| POST | `/api/pools/:id/join` | Join a pool |
+| PUT | `/api/pools/:id/cart` | Update personal cart |
+| POST | `/api/pools/:id/pay` | Simulate payment |
+| POST | `/api/pools/:id/advance` | Advance demo order stage |
+| POST | `/api/pools/:id/pickup` | Verify pickup code |
+| GET | `/api/recommendations` | Get recommendations |
+| GET | `/api/me` | Student profile and orders |
+| GET | `/api/analytics` | Analytics data |
+| POST | `/api/demo/reset` | Reset demo data |
+
+---
+
+## 🧪 Testing
+
+Automated API tests are implemented using Node.js's built-in test runner.
+
+Run:
+
+```bash
+npm test
+```
+
+**Latest verified test results:**
+
+- Tests passed: 2
+- Tests failed: 0
+- Invalid pool and cart validation: Passed
+- Full student journey: Passed
+
+Production frontend build also completed successfully.
+
+---
+
+## 🚀 Live Deployment
+
+The application is deployed using Render.
+
+**Live Application:**  
+https://swiggy-gatepool.onrender.com/
+
+The Express server serves the production-built React frontend and handles backend API requests.
+
+---
+
+## ⚠️ Demo Scope & Limitations
+
+This project is a prototype developed to demonstrate the Swiggy GatePool concept.
+
+- Restaurant information and menus use demo provider data.
+- Payments are simulated; no real money or payment credentials are processed.
+- Order progression represents a simulated restaurant and delivery workflow.
+- Analytics include illustrative historical data and should not be interpreted as actual operational results.
+- The current prototype does not claim a live Swiggy MCP integration.
+- The demo uses a simplified student identity model rather than production authentication.
+- SQLite storage on a free ephemeral hosting environment may reset after service restarts or redeployments.
+
+Actual delivery integration, production authentication, payment gateway integration, persistent production storage and campus-wide rollout would require further development.
+
+---
+
+## 🎯 Future Enhancements
+
+- Real-time Swiggy restaurant and menu integration.
+- Swiggy MCP integration, subject to supported access.
+- Secure student authentication.
+- Real-time pool updates.
+- Production-grade payment integration.
+- Persistent cloud database.
+- Campus-specific onboarding.
+- Delivery partner coordination.
+- Advanced demand prediction and recommendations.
+
+---
+
+## 👨‍💻 Developer
+
+**Elankathir K**
+
+B.Tech Artificial Intelligence
