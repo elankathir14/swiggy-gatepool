@@ -7,14 +7,6 @@
 Instead of placing completely separate orders, students can join a common food pool, select their own meals, pay individually through a simulated payment flow, and coordinate their pickup at a common campus gate.
 
 🌐 **Live Demo:** https://swiggy-gatepool.onrender.com/
-
-**Demo Video:** 
-
-
-
-
-
-
 ---
 
 ## 📌 Problem Statement
