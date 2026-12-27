@@ -270,4 +270,5 @@ Actual delivery integration, production authentication, payment gateway integrat
 
 **Elankathir K**
 
-B.Tech Artificial Intelligence
+B.Tech Artificial Intelligence and Data Science
+
